@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>International Law QCM</title>
+
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #eef2f3, #d9e2ec);
+      padding: 40px;
+      text-align: center;
+    }
+
+    .card {
+      background: #ffffff;
+      max-width: 720px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      color: #2c3e50;
+    }
+
+    button.option {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #ecf0f1;
+      transition: 0.3s;
+    }
+
+    button.option:hover {
+      background: #d0d7de;
+    }
+
+    #result {
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    #nextBtn {
+      margin-top: 15px;
+      padding: 10px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #3498db;
+      color: white;
+    }
+
+    #counter {
+      margin-bottom: 10px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div id="counter"></div>
+  <h2 id="question">Loading...</h2>
+  <div id="options"></div>
+  <div id="result"></div>
+  <button id="nextBtn" onclick="nextQuestion()">Next Question</button>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "What is International Law mainly concerned with?",
+    correct: "Relations between States – العلاقات بين الدول",
+    wrong: [
+      "Relations between individuals – العلاقات بين الأفراد",
+      "Domestic criminal law – القانون الجنائي الداخلي"
+    ]
+  },
+  {
+    q: "Which of the following is covered by International Law?",
+    correct: "Human Rights – حقوق الإنسان",
+    wrong: [
+      "Traffic regulations – قوانين المرور",
+      "Family law only – قانون الأسرة فقط"
+    ]
+  },
+  {
+    q: "What is a treaty?",
+    correct: "A written agreement between States – اتفاق مكتوب بين الدول",
+    wrong: [
+      "A political speech – خطاب سياسي",
+      "A national constitution – دستور وطني"
+    ]
+  },
+  {
+    q: "Customary International Law is based on:",
+    correct: "Unwritten practices accepted as binding – ممارسات غير مكتوبة تعتبر ملزمة",
+    wrong: [
+      "Parliamentary votes – تصويت برلماني",
+      "Judicial opinions only – آراء قضائية فقط"
+    ]
+  },
+  {
+    q: "Which norm cannot be derogated from?",
+    correct: "Jus Cogens – القواعد الآمرة",
+    wrong: [
+      "Bilateral treaties – المعاهدات الثنائية",
+      "Soft law – القانون المرن"
+    ]
+  },
+  {
+    q: "Which example is a Jus Cogens rule?",
+    correct: "Prohibition of genocide – حظر الإبادة الجماعية",
+    wrong: [
+      "Trade tariffs – الرسوم الجمركية",
+      "Visa regulations – قوانين التأشيرات"
+    ]
+  },
+  {
+    q: "Which approach treats international law and domestic law as one system?",
+    correct: "Monism – النظام الأحادي",
+    wrong: [
+      "Dualism – النظام الثنائي",
+      "Federalism – النظام الفيدرالي"
+    ]
+  },
+  {
+    q: "Which country follows mainly a dualist approach?",
+    correct: "United Kingdom – المملكة المتحدة",
+    wrong: [
+      "Germany – ألمانيا",
+      "Netherlands – هولندا"
+    ]
+  },
+  {
+    q: "In a dualist system, treaties apply domestically only if:",
+    correct: "They are incorporated into national law – أُدرجت في القانون الوطني",
+    wrong: [
+      "They are signed only – موقعة فقط",
+      "They are announced publicly – أُعلن عنها"
+    ]
+  },
+  {
+    q: "Can a State rely on internal law to justify breaching international law?",
+    correct: "No – لا",
+    wrong: [
+      "Yes always – نعم دائماً",
+      "Only in emergencies – فقط في الطوارئ"
+    ]
+  },
+  {
+    q: "Which court settles disputes between States?",
+    correct: "International Court of Justice – محكمة العدل الدولية",
+    wrong: [
+      "International Criminal Court – المحكمة الجنائية الدولية",
+      "European Court of Human Rights – المحكمة الأوروبية لحقوق الإنسان"
+    ]
+  },
+  {
+    q: "Which institution prosecutes individuals for international crimes?",
+    correct: "International Criminal Court – المحكمة الجنائية الدولية",
+    wrong: [
+      "ICJ – محكمة العدل الدولية",
+      "UN Security Council – مجلس الأمن"
+    ]
+  },
+  {
+    q: "What is the first obligation after an internationally wrongful act?",
+    correct: "Cessation of the act – وقف الفعل",
+    wrong: [
+      "Compensation – التعويض",
+      "Sanctions – العقوبات"
+    ]
+  },
+  {
+    q: "Restitution means:",
+    correct: "Restoring the original situation – إعادة الوضع إلى ما كان عليه",
+    wrong: [
+      "Public apology – اعتذار علني",
+      "Financial fine – غرامة مالية"
+    ]
+  },
+  {
+    q: "Compensation refers to:",
+    correct: "Payment for financial damage – دفع تعويض مالي",
+    wrong: [
+      "Political statement – تصريح سياسي",
+      "Military action – عمل عسكري"
+    ]
+  },
+  {
+    q: "Satisfaction can include:",
+    correct: "An apology or acknowledgement – اعتذار أو اعتراف",
+    wrong: [
+      "Use of force – استعمال القوة",
+      "Economic blockade – حصار اقتصادي"
+    ]
+  },
+  {
+    q: "Countermeasures must be:",
+    correct: "Proportionate – متناسبة",
+    wrong: [
+      "Unlimited – غير محدودة",
+      "Secret – سرية"
+    ]
+  },
+  {
+    q: "Which treaty governs treaty law?",
+    correct: "Vienna Convention on the Law of Treaties – اتفاقية فيينا لقانون المعاهدات",
+    wrong: [
+      "Geneva Convention – اتفاقية جنيف",
+      "Rome Statute – نظام روما"
+    ]
+  },
+  {
+    q: "Which dispute is an example of unresolved international disputes?",
+    correct: "South China Sea dispute – نزاع بحر الصين الجنوبي",
+    wrong: [
+      "Local elections – انتخابات محلية",
+      "Municipal tax issues – ضرائب بلدية"
+    ]
+  },
+  {
+    q: "UN Security Council resolutions are:",
+    correct: "Binding on Member States – ملزمة للدول الأعضاء",
+    wrong: [
+      "Optional recommendations – توصيات اختيارية",
+      "National laws – قوانين وطنية"
+    ]
+  }
+];
+
+let currentIndex = 0;
+let currentQuestion = null;
+
+function shuffle(array) {
+  return array.sort(() => Math.random() - 0.5);
+}
+
+function nextQuestion() {
+  if (currentIndex >= questions.length) {
+    document.getElementById("question").textContent = "✅ Quiz Finished";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("result").textContent = "";
+    document.getElementById("counter").textContent = "";
+    return;
+  }
+
+  currentQuestion = questions[currentIndex];
+  currentIndex++;
+
+  document.getElementById("counter").textContent =
+    `Question ${currentIndex} / ${questions.length}`;
+
+  document.getElementById("question").textContent = currentQuestion.q;
+  document.getElementById("result").textContent = "";
+
+  const options = shuffle([
+    currentQuestion.correct,
+    ...currentQuestion.wrong
+  ]);
+
+  const optionsDiv = document.getElementById("options");
+  optionsDiv.innerHTML = "";
+
+  options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt;
+    btn.onclick = () => checkAnswer(opt);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(selected) {
+  const result = document.getElementById("result");
+  if (selected === currentQuestion.correct) {
+    result.textContent = "✔️ Correct Answer";
+    result.style.color = "green";
+  } else {
+    result.textContent = "❌ Wrong | Correct: " + currentQuestion.correct;
+    result.style.color = "red";
+  }
+}
+
+nextQuestion();
+</script>
+
+</body>
+</html>
